@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>GitHub Profile Analyzer — HTML, CSS &amp; JavaScript Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f4; --surface:#ffffff; --surface2:#f6f7f9; --ink:#131722; --muted:#5c6575; --line:#dde1e9;
+  --brand:#4338ca; --brand-ink:#ffffff;
+  --w:#0284c7; --e:#059669; --j:#7c3aed; --g:#111827; --q:#d97706;
+  --danger:#dc2626; --ok:#059669;
+  --radius:16px; --shadow:0 10px 30px rgba(19,23,34,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0f14; --surface:#151a22; --surface2:#1b212c; --ink:#eef1f6; --muted:#9aa5b5; --line:#262e3b;
+    --brand:#818cf8; --brand-ink:#0c0f14; --g:#e5e7eb;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button,select,input:not([type="checkbox"]){min-height:44px}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 16px 10px}
+.brandrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brandrow h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.02em}
+.brandrow h1 span{color:var(--brand)}
+.brandrow p{margin:0;color:var(--muted);font-size:13px;font-weight:500}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 16px;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected="true"] .dot{background:var(--c)}
+
+/* ---------- Views ---------- */
+.view{display:none;padding-top:22px}
+.view.active{display:block}
+.view-head{margin-bottom:16px}
+.view-head h2{font-size:26px;margin:0 0 4px;letter-spacing:-.02em;font-weight:800}
+.view-head p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:640px}
+
+/* ---------- Hub ---------- */
+.hub-hero{background:var(--ink);color:var(--bg);border-radius:20px;padding:26px 22px;margin-top:22px}
+.hub-hero h2{margin:0 0 8px;font-size:clamp(24px,5vw,36px);letter-spacing:-.02em;line-height:1.15}
+.hub-hero p{margin:0;opacity:.75;font-size:15px;line-height:1.6;max-width:560px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;cursor:pointer;width:100%;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.proj:active{transform:scale(.99)}
+.proj .num{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--c);letter-spacing:.08em}
+.proj h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.proj p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
+.proj .go{font-weight:800;font-size:13.5px;color:var(--c)}
+.proj .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}
+
+/* ---------- Generic cards/forms ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:10px 12px;font-size:15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+.btn{border:none;border-radius:11px;padding:0 18px;font-size:14.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{background:transparent;color:var(--danger);border:1.5px solid var(--line)}
+.btn.small{min-height:38px;padding:0 13px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat .v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.stat .k{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.empty{border:1.5px dashed var(--line);border-radius:13px;padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.msg{font-size:13.5px;font-weight:600;border-radius:10px;padding:10px 12px;display:none}
+.msg.show{display:block}
+.msg.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+@media (prefers-color-scheme: dark){.msg.err{background:#2a1215;color:#fca5a5;border-color:#7f1d1d}.msg.ok{background:#0b241c;color:#6ee7b7;border-color:#065f46}}
+.pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.rowitem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowitem:last-child{border-bottom:none}
+.iconbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9px;min-width:38px;min-height:38px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+
+/* ---------- Weather ---------- */
+.wx-now{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wx-temp{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.wx-icon{font-size:56px;line-height:1}
+.wx-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}
+.wx-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.wx-day{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}
+.wx-day .d{font-weight:800;font-size:13px}
+.wx-day .i{font-size:28px;margin:6px 0}
+.wx-day .t{font-size:13px;font-weight:700}
+.wx-day .t span{color:var(--muted);font-weight:600}
+.wx-day .r{font-size:11.5px;color:var(--w);font-weight:700;margin-top:3px}
+
+/* ---------- Expense ---------- */
+.bar-wrap{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.bar{width:100%;max-width:44px;background:var(--e);border-radius:7px 7px 3px 3px;min-height:3px}
+.bar-col .bl{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.bar-col .bv{font-size:10.5px;font-weight:800;white-space:nowrap}
+.catbar{margin-bottom:12px}
+.catbar .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px}
+.catbar .track{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.catbar .fill{height:100%;border-radius:99px}
+
+/* ---------- Jobs ---------- */
+.status-Applied{background:#e0e7ff;color:#3730a3}.status-Interview{background:#fef3c7;color:#92400e}.status-Offer{background:#d1fae5;color:#065f46}.status-Rejected{background:#fee2e2;color:#991b1b}
+@media (prefers-color-scheme: dark){.status-Applied{background:#1e1b4b;color:#a5b4fc}.status-Interview{background:#3a2a05;color:#fcd34d}.status-Offer{background:#052e1b;color:#6ee7b7}.status-Rejected{background:#3b0d0d;color:#fca5a5}}
+
+/* ---------- GitHub ---------- */
+.gh-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gh-head img{width:84px;height:84px;border-radius:50%;border:2px solid var(--line)}
+.langrow{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px;font-weight:700}
+.langrow .track{flex:1;height:9px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.langrow .fill{height:100%}
+.repo{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--surface2)}
+.repo a{font-weight:800;text-decoration:none;font-size:14.5px}
+.repo p{margin:5px 0 8px;color:var(--muted);font-size:13px;line-height:1.5}
+.repo .meta{display:flex;gap:14px;font-size:12.5px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+
+/* ---------- Queue ---------- */
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.dept-grid{grid-template-columns:1fr}}
+.dept{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);min-height:44px}
+.dept[aria-pressed="true"]{border-color:var(--q);background:color-mix(in srgb,var(--q) 8%,var(--surface))}
+.dept b{font-size:15px;display:block}
+.dept span{font-size:12.5px;color:var(--muted);font-weight:600}
+.token-big{font-family:"JetBrains Mono",monospace;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.serving-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:16px 18px;flex-wrap:wrap}
+.serving-banner .n{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700}
+.qitem{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.qitem:last-child{border-bottom:none}
+.qitem .tk{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;min-width:64px;text-align:center}
+.qitem.mine{background:color-mix(in srgb,var(--q) 10%,transparent);border-radius:10px;padding-left:8px;padding-right:8px}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.spinner{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite;display:none}
+.spinner.on{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow">
+      <h1>GitHub Profile Analyzer <span>&middot; HTML &middot; CSS &middot; JavaScript</span></h1>
+      <p>Enter any GitHub username and see followers, repositories, total stars, top languages and most-starred repos.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="view active" id="view-github">
+  <div class="view-head"><h2>🐙 GitHub Profile Analyzer</h2><p>Enter any GitHub username to analyse their public profile — repositories, followers, languages and stars — straight from the GitHub API.</p></div>
+  <div class="card">
+    <div class="searchrow">
+      <input type="text" id="gh-q" placeholder="GitHub username — e.g. torvalds" aria-label="GitHub username" />
+      <button class="btn ink" id="gh-go">Analyze <span class="spinner" id="gh-spin"></span></button>
+    </div>
+    <div class="chips">
+      <span style="font-size:12.5px;font-weight:700;color:var(--muted);align-self:center">Try:</span>
+      <button class="chip" data-gh="torvalds">torvalds</button>
+      <button class="chip" data-gh="gaearon">gaearon</button>
+      <button class="chip" data-gh="sindresorhus">sindresorhus</button>
+      <button class="chip" data-gh="yyx990803">yyx990803</button>
+    </div>
+    <div class="msg" id="gh-msg" style="margin-top:12px"></div>
+    <div id="gh-result" style="margin-top:16px"></div>
+  </div>
+</section>
+
+</div>
+
+<footer>GitHub data: GitHub public API (free, no API key needed).</footer>
+
+<script>
+
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = n => "₹" + Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+function showMsg(el, text, ok){ el.textContent = text; el.className = "msg show " + (ok ? "ok" : "err"); if(ok) setTimeout(()=>el.classList.remove("show"), 2600); }
+function store(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+/* ================= 4) GITHUB ANALYZER ================= */
+const LANG_COLORS = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5",Java:"#b07219",HTML:"#e34c26",CSS:"#563d7c","C++":"#f34b7d",C:"#555555","C#":"#178600",Go:"#00ADD8",Rust:"#dea584",PHP:"#4F5D95",Ruby:"#701516",Kotlin:"#A97BFF",Swift:"#F05138",Dart:"#00B4AB",Shell:"#89e051",Vue:"#41b883"};
+async function analyzeGH(user){
+  const msg = $("#gh-msg"), spin = $("#gh-spin"); msg.classList.remove("show"); spin.classList.add("on"); $("#gh-result").innerHTML = "";
+  try{
+    const [u, repos] = await Promise.all([
+      fetch("https://api.github.com/users/" + encodeURIComponent(user)).then(r => { if(r.status === 404) throw new Error("User “" + user + "” not found on GitHub."); if(r.status === 403) throw new Error("GitHub API rate limit reached — try again in a few minutes."); if(!r.ok) throw new Error("GitHub API error (" + r.status + ")."); return r.json(); }),
+      fetch("https://api.github.com/users/" + encodeURIComponent(user) + "/repos?per_page=100&sort=updated").then(r => r.ok ? r.json() : [])
+    ]);
+    const own = repos.filter(r => !r.fork);
+    const stars = own.reduce((s, r) => s + r.stargazers_count, 0);
+    const forks = own.reduce((s, r) => s + r.forks_count, 0);
+    const langs = {};
+    own.forEach(r => { if(r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
+    const langArr = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const top = own.slice().sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 5);
+    const yrs = ((Date.now() - new Date(u.created_at)) / 31557600000).toFixed(1);
+    $("#gh-result").innerHTML =
+      '<div class="gh-head"><img src="' + esc(u.avatar_url) + '" alt="Avatar of ' + esc(u.login) + '" />' +
+      '<div style="flex:1;min-width:200px"><div style="font-size:21px;font-weight:800">' + esc(u.name || u.login) + ' <a href="' + esc(u.html_url) + '" target="_blank" rel="noopener" style="font-size:14px">@' + esc(u.login) + ' ↗</a></div>' +
+      (u.bio ? '<div style="color:var(--muted);font-size:14px;line-height:1.5;margin-top:3px">' + esc(u.bio) + '</div>' : '') +
+      '<div style="color:var(--muted);font-size:12.5px;font-weight:600;margin-top:4px">' + (u.location ? "📍 " + esc(u.location) + " · " : "") + 'Joined ' + new Date(u.created_at).toLocaleDateString("en-IN",{month:"short",year:"numeric"}) + ' · ' + yrs + ' years on GitHub</div></div></div>' +
+      '<div class="grid3" style="margin-top:16px">' +
+      ghStat(u.followers, "Followers") + ghStat(u.following, "Following") + ghStat(u.public_repos, "Public repos") +
+      ghStat(stars.toLocaleString("en-IN"), "Total stars ⭐") + ghStat(forks.toLocaleString("en-IN"), "Total forks") + ghStat(own.length, "Repos analysed") +
+      '</div>' +
+      (langArr.length ? '<h3 style="margin:20px 0 10px;font-size:15px">Top languages (by repo count)</h3>' + langArr.map(([l, n]) =>
+        '<div class="langrow"><span style="width:110px">' + esc(l) + '</span><span class="track"><span class="fill" style="display:block;width:' + (n / langArr[0][1] * 100) + '%;background:' + (LANG_COLORS[l] || "#6b7280") + '"></span></span><span>' + n + ' repos</span></div>').join("") : '') +
+      (top.length ? '<h3 style="margin:20px 0 10px;font-size:15px">Most-starred repositories</h3><div style="display:grid;gap:10px">' + top.map(r =>
+        '<div class="repo"><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + ' ↗</a>' +
+        (r.description ? '<p>' + esc(r.description) + '</p>' : '') +
+        '<div class="meta"><span>⭐ ' + r.stargazers_count.toLocaleString("en-IN") + '</span><span>🍴 ' + r.forks_count.toLocaleString("en-IN") + '</span>' + (r.language ? '<span>● ' + esc(r.language) + '</span>' : '') + '<span>Updated ' + new Date(r.updated_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) + '</span></div></div>').join("") + '</div>' : '');
+    function ghStat(v, k){ return '<div class="stat"><div class="v" style="font-size:21px">' + v + '</div><div class="k">' + k + '</div></div>'; }
+  }catch(e){ showMsg(msg, e.message || "Something went wrong."); }
+  spin.classList.remove("on");
+}
+$("#gh-go").addEventListener("click", () => { const v = $("#gh-q").value.trim(); if(v) analyzeGH(v); });
+$("#gh-q").addEventListener("keydown", e => { if(e.key === "Enter"){ const v = e.target.value.trim(); if(v) analyzeGH(v); } });
+$$("[data-gh]").forEach(b => b.addEventListener("click", () => { $("#gh-q").value = b.dataset.gh; analyzeGH(b.dataset.gh); }));
+</script>
+
+</body>
+</html>
